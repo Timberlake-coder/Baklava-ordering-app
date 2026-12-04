@@ -1,6 +1,6 @@
 <mxfile>
   <diagram name="Class Diagram" id="baklava-class-diagram">
-    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1150" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -13,26 +13,26 @@
         <mxCell id="Main-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="Main" vertex="1">
           <mxGeometry x="0" y="34" width="320" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="Main-m2-0" value="+ main(args: String[]): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=4;" parent="Main" vertex="1">
+        <mxCell id="Main-m1-0" value="+ main(args: String[]): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=4;" parent="Main" vertex="1">
           <mxGeometry x="0" y="42" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Baklava" value="«interface»&lt;br&gt;&lt;b&gt;Baklava&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="500" y="40" width="320" height="92" as="geometry" />
+          <mxGeometry x="440" y="40" width="340" height="92" as="geometry" />
         </mxCell>
         <mxCell id="Baklava-m0-0" value="+ getDescription(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="Baklava" vertex="1">
-          <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
+          <mxGeometry x="0" y="40" width="340" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Baklava-m0-1" value="+ getPrice(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="Baklava" vertex="1">
-          <mxGeometry x="0" y="66" width="320" height="26" as="geometry" />
+          <mxGeometry x="0" y="66" width="340" height="26" as="geometry" />
         </mxCell>
         <mxCell id="BaklavaFactory" value="«interface»&lt;br&gt;&lt;b&gt;BaklavaFactory&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="940" y="40" width="320" height="66" as="geometry" />
+          <mxGeometry x="900" y="40" width="320" height="66" as="geometry" />
         </mxCell>
         <mxCell id="BaklavaFactory-m0-0" value="+ create(type: String): Baklava" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="BaklavaFactory" vertex="1">
           <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Command" value="«interface»&lt;br&gt;&lt;b&gt;Command&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="1380" y="40" width="320" height="92" as="geometry" />
+          <mxGeometry x="1340" y="40" width="320" height="92" as="geometry" />
         </mxCell>
         <mxCell id="Command-m0-0" value="+ execute(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="Command" vertex="1">
           <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
@@ -40,14 +40,89 @@
         <mxCell id="Command-m0-1" value="+ undo(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="Command" vertex="1">
           <mxGeometry x="0" y="66" width="320" height="26" as="geometry" />
         </mxCell>
+        <mxCell id="BaseBaklava" value="BaseBaklava" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="440" y="240" width="340" height="346" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m0-0" value="- name: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="26" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m0-1" value="- basePrice: double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="52" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m0-2" value="- size: BoxSize" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="78" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="104" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-0" value="# BaseBaklava(name: String, basePrice: double)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="112" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-1" value="+ getName(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="138" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-2" value="+ getBasePrice(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="164" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-3" value="+ getSize(): BoxSize" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="190" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-4" value="+ setSize(size: BoxSize): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="216" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-5" value="+ getPrice(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="242" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-6" value="+ getDescription(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="268" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-7" value="+ getFilling(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="294" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseBaklava-m1-8" value="+ allowsGoldLeaf(): boolean" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BaseBaklava" vertex="1">
+          <mxGeometry x="0" y="320" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize" value="«enumeration»&lt;br&gt;&lt;b&gt;BoxSize&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="240" width="320" height="264" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m0-0" value="SMALL" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m0-1" value="MEDIUM" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="66" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m0-2" value="LARGE" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="92" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="118" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m1-0" value="- pieces: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="126" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m1-1" value="- priceFactor: double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="152" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-l2" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="178" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m2-0" value="- BoxSize(pieces: int, priceFactor: double)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="186" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m2-1" value="+ getPieces(): int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="212" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="BoxSize-m2-2" value="+ getPriceFactor(): double" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="BoxSize" vertex="1">
+          <mxGeometry x="0" y="238" width="320" height="26" as="geometry" />
+        </mxCell>
         <mxCell id="OrderObserver" value="«interface»&lt;br&gt;&lt;b&gt;OrderObserver&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="40" y="260" width="380" height="66" as="geometry" />
+          <mxGeometry x="40" y="700" width="380" height="66" as="geometry" />
         </mxCell>
         <mxCell id="OrderObserver-m0-0" value="+ update(order: Order, status: OrderStatus): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="OrderObserver" vertex="1">
           <mxGeometry x="0" y="40" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Order" value="Order" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="500" y="260" width="320" height="50" as="geometry" />
+          <mxGeometry x="500" y="700" width="320" height="50" as="geometry" />
         </mxCell>
         <mxCell id="Order-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="Order" vertex="1">
           <mxGeometry x="0" y="26" width="320" height="8" as="geometry" />
@@ -55,23 +130,23 @@
         <mxCell id="Order-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="Order" vertex="1">
           <mxGeometry x="0" y="34" width="320" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="Order-e2" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="Order" vertex="1">
+        <mxCell id="Order-e1" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="Order" vertex="1">
           <mxGeometry x="0" y="42" width="320" height="8" as="geometry" />
         </mxCell>
         <mxCell id="PaymentMethod" value="«interface»&lt;br&gt;&lt;b&gt;PaymentMethod&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="940" y="260" width="320" height="66" as="geometry" />
+          <mxGeometry x="940" y="700" width="320" height="66" as="geometry" />
         </mxCell>
         <mxCell id="PaymentMethod-m0-0" value="+ pay(order: Order): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="PaymentMethod" vertex="1">
           <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="OrderStatus" value="«enumeration»&lt;br&gt;&lt;b&gt;OrderStatus&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="500" y="440" width="320" height="48" as="geometry" />
+          <mxGeometry x="500" y="880" width="320" height="48" as="geometry" />
         </mxCell>
         <mxCell id="OrderStatus-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="OrderStatus" vertex="1">
           <mxGeometry x="0" y="40" width="320" height="8" as="geometry" />
         </mxCell>
         <mxCell id="PaymentFailedException" value="PaymentFailedException" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="940" y="440" width="320" height="68" as="geometry" />
+          <mxGeometry x="940" y="880" width="320" height="68" as="geometry" />
         </mxCell>
         <mxCell id="PaymentFailedException-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="PaymentFailedException" vertex="1">
           <mxGeometry x="0" y="26" width="320" height="8" as="geometry" />
@@ -79,11 +154,11 @@
         <mxCell id="PaymentFailedException-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="PaymentFailedException" vertex="1">
           <mxGeometry x="0" y="34" width="320" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="PaymentFailedException-m2-0" value="+ PaymentFailedException(message: String)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="PaymentFailedException" vertex="1">
+        <mxCell id="PaymentFailedException-m1-0" value="+ PaymentFailedException(message: String)" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="PaymentFailedException" vertex="1">
           <mxGeometry x="0" y="42" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Exception" value="Exception" style="html=1;whiteSpace=wrap;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" parent="1" vertex="1">
-          <mxGeometry x="1000" y="620" width="200" height="40" as="geometry" />
+          <mxGeometry x="1000" y="1060" width="200" height="40" as="geometry" />
         </mxCell>
         <mxCell id="e1" value="«create»" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" parent="1" source="BaklavaFactory" target="Baklava" edge="1">
           <mxGeometry relative="1" as="geometry" />
@@ -101,6 +176,12 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e6" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;" parent="1" source="PaymentFailedException" target="Exception" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;endSize=16;endFill=0;dashed=1;html=1;rounded=0;" parent="1" source="BaseBaklava" target="Baklava" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="-size  1" style="endArrow=open;endSize=12;html=1;rounded=0;" parent="1" source="BaseBaklava" target="BoxSize" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
