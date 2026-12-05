@@ -1,6 +1,6 @@
 <mxfile>
   <diagram name="Class Diagram" id="baklava-class-diagram">
-    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1750" math="0" shadow="0">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1850" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -110,22 +110,25 @@
           <mxGeometry x="0" y="238" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="OrderObserver" value="«interface»&lt;br&gt;&lt;b&gt;OrderObserver&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="40" y="1280" width="380" height="66" as="geometry" />
+          <mxGeometry x="40" y="1520" width="380" height="66" as="geometry" />
         </mxCell>
         <mxCell id="OrderObserver-m0-0" value="+ update(order: Order, status: OrderStatus): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=2;" parent="OrderObserver" vertex="1">
           <mxGeometry x="0" y="40" width="380" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Order" value="Order" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="500" y="1280" width="320" height="50" as="geometry" />
+          <mxGeometry x="500" y="1280" width="320" height="112" as="geometry" />
         </mxCell>
-        <mxCell id="Order-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="Order" vertex="1">
-          <mxGeometry x="0" y="26" width="320" height="8" as="geometry" />
+        <mxCell id="Order-m0-0" value="- id: String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="Order" vertex="1">
+          <mxGeometry x="0" y="26" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Order-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="Order" vertex="1">
-          <mxGeometry x="0" y="34" width="320" height="8" as="geometry" />
+          <mxGeometry x="0" y="52" width="320" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="Order-e1" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="Order" vertex="1">
-          <mxGeometry x="0" y="42" width="320" height="8" as="geometry" />
+        <mxCell id="Order-m1-0" value="+ Order()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="Order" vertex="1">
+          <mxGeometry x="0" y="60" width="320" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Order-m1-1" value="+ getId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="Order" vertex="1">
+          <mxGeometry x="0" y="86" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="PaymentMethod" value="«interface»&lt;br&gt;&lt;b&gt;PaymentMethod&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
           <mxGeometry x="940" y="1280" width="320" height="66" as="geometry" />
@@ -134,13 +137,13 @@
           <mxGeometry x="0" y="40" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="OrderStatus" value="«enumeration»&lt;br&gt;&lt;b&gt;OrderStatus&lt;/b&gt;" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="500" y="1460" width="320" height="48" as="geometry" />
+          <mxGeometry x="500" y="1520" width="320" height="48" as="geometry" />
         </mxCell>
         <mxCell id="OrderStatus-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="OrderStatus" vertex="1">
           <mxGeometry x="0" y="40" width="320" height="8" as="geometry" />
         </mxCell>
         <mxCell id="PaymentFailedException" value="PaymentFailedException" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-          <mxGeometry x="940" y="1460" width="320" height="68" as="geometry" />
+          <mxGeometry x="940" y="1520" width="320" height="68" as="geometry" />
         </mxCell>
         <mxCell id="PaymentFailedException-e0" value="" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" parent="PaymentFailedException" vertex="1">
           <mxGeometry x="0" y="26" width="320" height="8" as="geometry" />
@@ -152,7 +155,7 @@
           <mxGeometry x="0" y="42" width="320" height="26" as="geometry" />
         </mxCell>
         <mxCell id="Exception" value="Exception" style="html=1;whiteSpace=wrap;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" parent="1" vertex="1">
-          <mxGeometry x="1000" y="1640" width="200" height="40" as="geometry" />
+          <mxGeometry x="1000" y="1700" width="200" height="40" as="geometry" />
         </mxCell>
         <mxCell id="e2" value="" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" parent="1" source="OrderObserver" target="Order" edge="1">
           <mxGeometry relative="1" as="geometry" />
@@ -338,6 +341,30 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="f3" value="" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="BurmaBaklavaFactory" target="BaklavaFactory" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator" value="OrderNumberGenerator" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="40" y="1280" width="340" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-m0-0" value="- instance: OrderNumberGenerator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=4;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="26" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-m0-1" value="- lastNumber: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="52" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-l1" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="78" width="340" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-m1-0" value="- OrderNumberGenerator()" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="86" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-m1-1" value="+ getInstance(): OrderNumberGenerator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=4;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="112" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="OrderNumberGenerator-m1-2" value="+ nextOrderId(): String" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontStyle=0;" parent="OrderNumberGenerator" vertex="1">
+          <mxGeometry x="0" y="138" width="340" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" value="«use»" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;" parent="1" source="Order" target="OrderNumberGenerator" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
