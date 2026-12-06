@@ -4,6 +4,7 @@ public abstract class BaseBaklava implements Baklava {
     private final String name;
     private final double basePrice;
     private BoxSize size;
+    private Syrup syrup;
 
     protected BaseBaklava(String name, double basePrice) {
         if (basePrice <= 0) {
@@ -12,6 +13,7 @@ public abstract class BaseBaklava implements Baklava {
         this.name = name;
         this.basePrice = basePrice;
         this.size = BoxSize.SMALL;
+        this.syrup = Syrup.SUGAR;
     }
 
     public String getName() {
@@ -33,14 +35,25 @@ public abstract class BaseBaklava implements Baklava {
         this.size = size;
     }
 
+    public Syrup getSyrup() {
+        return syrup;
+    }
+
+    public void setSyrup(Syrup syrup) {
+        if (syrup == null) {
+            throw new IllegalArgumentException("Please choose a syrup.");
+        }
+        this.syrup = syrup;
+    }
+
     @Override
     public double getPrice() {
-        return basePrice * size.getPriceFactor();
+        return basePrice * size.getPriceFactor() + syrup.getPrice();
     }
 
     @Override
     public String getDescription() {
-        return name + " (" + size.getPieces() + " pcs)";
+        return name + " (" + size.getPieces() + " pcs) with " + syrup.getLabel();
     }
 
     public abstract String getFilling();
