@@ -1,7 +1,13 @@
 package factory;
 
-import product.Baklava;
+import product.BaseBaklava;
 
-public interface BaklavaFactory {
-    Baklava create(String type);
+public abstract class BaklavaFactory {
+    public abstract BaseBaklava createBaklava();
+
+    public BaseBaklava orderBaklava() {
+        BaseBaklava baklava = createBaklava();
+        System.out.println("Your " + baklava.getName() + " is ready to customise.");
+        return baklava;
+    }
 }
