@@ -7,7 +7,7 @@ public class ToppingRules {
 
     public static void checkGoldLeaf(BaseBaklava base) throws InvalidChoiceException {
         if (!base.allowsGoldLeaf()) {
-            throw new InvalidChoiceException("Sorry, Gold Leaf cannot be added to "
+            throw new InvalidChoiceException("Sorry, gold leaf cannot be added to "
                     + base.getName() + ". Please choose another topping.");
         }
     }

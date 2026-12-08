@@ -16,16 +16,16 @@ public class CardPayment implements PaymentMethod {
 
     public void setCardNumber(String cardNumber) {
         if (cardNumber == null) {
-            throw new IllegalArgumentException("Card number must have exactly 16 digits.");
+            throw new IllegalArgumentException("The card number must have exactly 16 digits. Please try again.");
         }
         String trimmed = cardNumber.trim();
         if (trimmed.length() != 16) {
-            throw new IllegalArgumentException("Card number must have exactly 16 digits.");
+            throw new IllegalArgumentException("The card number must have exactly 16 digits. Please try again.");
         }
         for (int i = 0; i < trimmed.length(); i++) {
             char c = trimmed.charAt(i);
             if (c < '0' || c > '9') {
-                throw new IllegalArgumentException("Card number must contain only digits.");
+                throw new IllegalArgumentException("The card number must contain only digits. Please try again.");
             }
         }
         this.cardNumber = trimmed;

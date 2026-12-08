@@ -7,7 +7,7 @@ public abstract class BaklavaFactory {
 
     public BaseBaklava orderBaklava() {
         BaseBaklava baklava = createBaklava();
-        System.out.println("Your " + baklava.getName() + " is ready to customise.");
+        System.out.println("You chose " + baklava.getName() + ". Let us customise it.");
         return baklava;
     }
 }

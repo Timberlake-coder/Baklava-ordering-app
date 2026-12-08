@@ -44,7 +44,6 @@ public class ConsoleMenu {
         this.paymentCheckout = new Checkout(reader, walletApi);
     }
 
-    // ---------- Main flow ----------
 
     public void run() {
         System.out.println("Welcome to our Baklava Shop!");
@@ -60,7 +59,8 @@ public class ConsoleMenu {
         while (ordering) {
             showCart();
             int choice = reader.readChoice(
-                    "1. Add baklava\n2. Remove baklava\n3. Checkout\n4. Cancel order", 1, 4);
+                    "What would you like to do?\n1. Add baklava\n2. Remove baklava\n"
+                            + "3. Checkout\n4. Cancel order", 1, 4);
             ordering = handleCartChoice(choice);
         }
     }
@@ -81,7 +81,7 @@ public class ConsoleMenu {
         }
     }
 
-    // ---------- Cart ----------
+    //  Cart
 
     private void showCart() {
         System.out.println();
@@ -94,7 +94,7 @@ public class ConsoleMenu {
         customise(baklava);
         try {
             cart.addBox(baklava);
-            System.out.println("Added to your cart.");
+            System.out.println("The baklava was added to your cart.");
             showBox(baklava);
         } catch (InvalidChoiceException e) {
             System.out.println(e.getMessage());
@@ -107,19 +107,19 @@ public class ConsoleMenu {
             return;
         }
         cart.printCart();
-        int number = reader.readChoice("Which number do you want to remove?",
+        int number = reader.readChoice("Which box number would you like to remove?",
                 1, cart.getBoxes().size());
         Baklava removed = cart.getBoxes().get(number - 1);
         try {
             cart.removeBox(number);
-            System.out.println("Removed from your cart.");
+            System.out.println("The box was removed from your cart.");
             showBox(removed);
         } catch (InvalidChoiceException e) {
             System.out.println(e.getMessage());
         }
     }
 
-    // ---------- Choosing and customising ----------
+
 
     private BaklavaFactory chooseFactory() {
         System.out.println("\nPlease choose your baklava:");
@@ -137,8 +137,8 @@ public class ConsoleMenu {
         while (!finished) {
             System.out.println();
             showBox(baklava);
-            int choice = reader.readChoice("1. Change size\n2. Change syrup\n"
-                    + "3. Add topping\n4. Undo last change\n5. Finish", 1, 5);
+            int choice = reader.readChoice("What would you like to change?\n1. Change size\n2. Change syrup\n"
+                    + "3. Add topping\n4. Undo last change\n5. Finish this box", 1, 5);
             finished = handleCustomChoice(choice, baklava, history);
         }
     }
@@ -210,7 +210,7 @@ public class ConsoleMenu {
         return reader.readChoice("Your choice:", 1, labels.length);
     }
 
-    // ---------- Checkout, payment, status ----------
+    // payment
 
     private boolean checkout() {
         if (cart.isEmpty()) {
@@ -222,7 +222,7 @@ public class ConsoleMenu {
         Order order = createOrder();
         printSummary(order, name, phone);
         if (!paymentCheckout.checkout(order)) {
-            System.out.println("Payment was not completed. Your cart is saved.");
+            System.out.println("Your cart is saved, so you can try again later.");
             return false;
         }
         finishOrder(order, phone);
@@ -259,7 +259,6 @@ public class ConsoleMenu {
         order.setStatus(OrderStatus.DELIVERED);
     }
 
-    // ---------- Helpers ----------
 
     private void showBox(Baklava item) {
         System.out.println("Your box: " + item.getDescription());
