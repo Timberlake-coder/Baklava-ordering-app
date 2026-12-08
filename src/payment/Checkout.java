@@ -35,7 +35,7 @@ public class Checkout {
                 return true;
             } catch (PaymentFailedException e) {
                 System.out.println(e.getMessage());
-                if (!askRetry()) {
+                if (!inputReader.readYesNo("Would you like to try again?")) {
                     System.out.println("Checkout cancelled. Your order was not paid.");
                     return false;
                 }
@@ -45,50 +45,38 @@ public class Checkout {
 
     // Returns the chosen payment method, or null if the customer cancels.
     private PaymentMethod chooseMethod() {
-        while (true) {
-            System.out.println("Please choose a payment method:");
-            System.out.println("1 - Card");
-            System.out.println("2 - Cash");
-            System.out.println("3 - Mobile wallet");
-            System.out.println("0 - Cancel");
-
-            String choice = askUser("Your choice: ");
-
-            if (choice.equals("1")) {
-                return new CardPayment();
-            } else if (choice.equals("2")) {
-                return new CashPayment();
-            } else if (choice.equals("3")) {
-                String phone = askUser("Please enter your phone number: ");
-                try {
-                    return new MobileWalletAdapter(walletApi, phone);
-                } catch (IllegalArgumentException e) {
-                    System.out.println(e.getMessage());
-                }
-            } else if (choice.equals("0")) {
+        int choice = inputReader.readChoice("Please choose a payment method:\n"
+                + "1 - Card\n2 - Cash\n3 - Mobile wallet\n0 - Cancel", 0, 3);
+        switch (choice) {
+            case 1:
+                return createCardPayment();
+            case 2:
+                return createCashPayment();
+            case 3:
+                return createWalletPayment();
+            default:
                 return null;
-            } else {
-                System.out.println("Sorry, this choice is not valid. Please enter 1, 2, 3 or 0.");
-            }
         }
     }
 
-    private boolean askRetry() {
+    private PaymentMethod createCardPayment() {
         while (true) {
-            String answer = askUser("Would you like to try again? (yes/no): ");
-
-            if (answer.equalsIgnoreCase("yes")) {
-                return true;
-            } else if (answer.equalsIgnoreCase("no")) {
-                return false;
-            } else {
-                System.out.println("Please answer yes or no.");
+            String number = inputReader.readText("Please enter your 16-digit card number:");
+            try {
+                return new CardPayment(number.replace(" ", ""));
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
 
-    // The only place that uses InputReader.
-    private String askUser(String message) {
-        return inputReader.readLine(message).trim();
+    private PaymentMethod createCashPayment() {
+        int cash = inputReader.readChoice("How much cash do you give (in UZS)?", 0, 1000000000);
+        return new CashPayment(cash);
+    }
+
+    private PaymentMethod createWalletPayment() {
+        String phone = inputReader.readPhone("Please enter your wallet phone number (+998...):");
+        return new MobileWalletAdapter(walletApi, phone);
     }
 }
