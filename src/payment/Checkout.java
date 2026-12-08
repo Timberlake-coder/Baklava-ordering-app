@@ -8,6 +8,7 @@ public class Checkout {
 
     private InputReader inputReader;
     private MobileWalletApi walletApi;
+    private String paidWith;
 
     public Checkout(InputReader inputReader, MobileWalletApi walletApi) {
         if (inputReader == null) {
@@ -18,6 +19,10 @@ public class Checkout {
         }
         this.inputReader = inputReader;
         this.walletApi = walletApi;
+    }
+
+    public String getPaidWith() {
+        return paidWith;
     }
 
     // Returns true if the order was paid, false if the customer cancelled.
@@ -32,6 +37,7 @@ public class Checkout {
 
             try {
                 method.pay(order);
+                paidWith = method.getName();
                 return true;
             } catch (PaymentFailedException e) {
                 System.out.println(e.getMessage());

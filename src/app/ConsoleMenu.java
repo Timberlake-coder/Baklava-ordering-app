@@ -225,6 +225,7 @@ public class ConsoleMenu {
             System.out.println("Payment was not completed. Your cart is saved.");
             return false;
         }
+        printReceipt(order, name, phone);
         finishOrder(order, phone);
         return true;
     }
@@ -246,6 +247,20 @@ public class ConsoleMenu {
             showBox(items.get(i));
         }
         System.out.println("Total: " + formatPrice(order.getTotal()));
+    }
+
+    private void printReceipt(Order order, String name, String phone) {
+        System.out.println("\n========== RECEIPT ==========");
+        System.out.println("Order: " + order.getId());
+        System.out.println("Customer: " + name + ", " + phone);
+        List<Baklava> items = order.getItems();
+        for (int i = 0; i < items.size(); i++) {
+            System.out.println((i + 1) + ". " + describe(items.get(i)));
+        }
+        System.out.println("Total paid: " + formatPrice(order.getTotal()));
+        System.out.println("Paid by: " + paymentCheckout.getPaidWith());
+        System.out.println("Thank you for your order!");
+        System.out.println("=============================\n");
     }
 
     private void finishOrder(Order order, String phone) {
