@@ -17,6 +17,6 @@ public class GoldLeaf extends ToppingDecorator {
 
     @Override
     public double getPrice() {
-        return wrapped.getPrice() + PRICE;
+        return wrapped.getPrice() + PRICE; //for gold
     }
 }
