@@ -2,9 +2,11 @@
 
 Module 5COSC018C (WIUT). A Java 17 console app, made in IntelliJ IDEA (module `App`).
 
+This README, the class diagram (`class_diagram_19964.png`, editable copy `class_diagram.drawio`) and the git log screenshots (`git_log_19964_*.png`) are in the `src/resources` package.
+
 ## Product
 
-This is a console app for ordering baklava. The customer picks a baklava and changes it: the box size, the syrup and the toppings. Then the customer puts the boxes in a cart, pays, and sees messages about the order. All prices are in UZS, for example like 65 000 UZS.
+This is a console app for ordering baklava. The customer picks a baklava and changes it: the box size, the syrup and the toppings. Then the customer puts the boxes in a cart, pays, and sees messages about the order. All prices are in UZS, for example 65 000 UZS.
 
 ## Features
 
@@ -13,8 +15,9 @@ This is a console app for ordering baklava. The customer picks a baklava and cha
 - 3 syrups: sugar, honey and sugar-free. Each box has one syrup.
 - 5 toppings: extra pistachio, clotted cream, ice cream scoop, rose water and gold leaf. Gold leaf cannot go on chocolate baklava.
 - The customer can undo the last change while making a box.
-- Cart: up to 10 boxes and thhe customer can add and remove boxes.
+- Cart: up to 10 boxes, and the customer can add and remove boxes.
 - Payment: by card, cash or mobile wallet. If the payment fails, the customer can try again.
+- Receipt: after a successful payment, the app prints a receipt with the order number, the boxes, the total and the payment method.
 - Order messages: the app tells the customer when the order is paid, baking, ready and delivered.
 - Safe input: wrong input does not stop the program. The app shows a short message and asks again.
 
@@ -52,19 +55,21 @@ This is a console app for ordering baklava. The customer picks a baklava and cha
 
 ## Git usernames and student IDs
 
-| Member | Role | Git username | Student ID |
+The usernames below are the author names shown in the git log screenshots (`git_log_19964_*.png` in this folder).
+
+| Member | Role | Git log username | Student ID |
 |---|---|---|---|
-| Ozodbek (lead) | Product, Factory Method, Singleton | Timberlake-coder | 00019964 |
+| Ozodbek (lead) | Product, Factory Method, Singleton | Timberlake | 00019964 |
 | Yoqutxon | Decorator, cart, order | Yoqutxon006 | 00019560 |
-| Ravshan Khasanov | Payment, Adapter, Observer | ravshan109 | 00019010 |
+| Ravshan Khasanov | Payment, Adapter, Observer | Ravshan Khasanov | 00019010 |
 | Noila | Console menu, Command (undo), README | noola20 | 00019743 |
 
 ## How to run
 
 1. Install JDK 17 or newer.
 2. Open the project folder in IntelliJ IDEA.
-3. Set the project SDK to Java 17 .
-4. Open `src/app/Main.java` and click the green Run button.
+3. Set the project SDK to Java 17 or newer (File → Project Structure → Project). The language level is 17.
+4. Open `src/app/Main.java` and click the green Run button next to `main`.
 5. Follow the numbered menus in the console.
 
 Without IntelliJ (Mac or Linux), run these two commands in the project folder:
@@ -76,7 +81,7 @@ java -cp out app.Main
 ## Assumptions
 
 - Payments are fake. We do not use a real bank.
-- A new card has 500 000 UZS. The mobile wallet also starts with 500 000 UZS .
+- A new card has 500 000 UZS. The mobile wallet also starts with 500 000 UZS.
 - A card number has exactly 16 digits. The app shows only the last 4 digits.
 - The price of a box is: base price × size factor + syrup + toppings.
 - Undo works only while the customer is making a box. After the box is in the cart, the customer removes it and makes a new one.
