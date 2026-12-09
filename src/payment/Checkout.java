@@ -8,6 +8,7 @@ public class Checkout {
 
     private InputReader inputReader;
     private MobileWalletApi walletApi;
+    private String paidWith;
 
     public Checkout(InputReader inputReader, MobileWalletApi walletApi) {
         if (inputReader == null) {
@@ -20,6 +21,11 @@ public class Checkout {
         this.walletApi = walletApi;
     }
 
+    public String getPaidWith() {
+        return paidWith;
+    }
+
+    // Returns true if the order was paid, false if the customer cancelled.
     public boolean checkout(Order order) {
         while (true) {
             PaymentMethod method = chooseMethod();
@@ -31,6 +37,7 @@ public class Checkout {
 
             try {
                 method.pay(order);
+                paidWith = method.getName();
                 return true;
             } catch (PaymentFailedException e) {
                 System.out.println(e.getMessage());
@@ -42,9 +49,10 @@ public class Checkout {
         }
     }
 
+    // Returns the chosen payment method, or null if the customer cancels.
     private PaymentMethod chooseMethod() {
         int choice = inputReader.readChoice("Please choose a payment method:\n"
-                + "1. Card\n2. Cash\n3. Mobile wallet\n0. Cancel", 0, 3);
+                + "1 - Card\n2 - Cash\n3 - Mobile wallet\n0 - Cancel", 0, 3);
         switch (choice) {
             case 1:
                 return createCardPayment();
@@ -69,7 +77,7 @@ public class Checkout {
     }
 
     private PaymentMethod createCashPayment() {
-        int cash = inputReader.readChoice("Please enter the cash amount (in UZS):", 0, 1000000000);
+        int cash = inputReader.readChoice("How much cash do you give (in UZS)?", 0, 1000000000);
         return new CashPayment(cash);
     }
 

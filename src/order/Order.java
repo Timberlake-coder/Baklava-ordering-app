@@ -10,16 +10,13 @@ import java.util.List;
 public class Order implements OrderObservable {
 
     private final String id;
-    private final List<Baklava> boxes;
+    private final List<Baklava> items;
     private OrderStatus status;
     private List<OrderObserver> observers;
 
-    public Order(Cart cart) {
-        if (cart == null || cart.isEmpty()) {
-            throw new IllegalArgumentException("Your cart is empty. Please add at least one box.");
-        }
+    public Order() {
         this.id = OrderNumberGenerator.getInstance().nextOrderId();
-        this.boxes = cart.getBoxes();
+        this.items = new ArrayList<Baklava>();
         this.status = OrderStatus.NEW;
         this.observers = new ArrayList<OrderObserver>();
     }
@@ -28,14 +25,21 @@ public class Order implements OrderObservable {
         return id;
     }
 
-    public List<Baklava> getBoxes() {
-        return new ArrayList<Baklava>(boxes);
+    public void addItem(Baklava item) {
+        if (item == null) {
+            throw new IllegalArgumentException("Please choose a baklava box first.");
+        }
+        items.add(item);
+    }
+
+    public List<Baklava> getItems() {
+        return new ArrayList<Baklava>(items);
     }
 
     public double getTotal() {
         double total = 0;
-        for (Baklava box : boxes) {
-            total += box.getPrice();
+        for (Baklava item : items) {
+            total += item.getPrice();
         }
         return total;
     }
