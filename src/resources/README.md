@@ -39,7 +39,7 @@ Where: ToppingDecorator is an abstract class. It implements Baklava and holds an
 Why: the customer can choose any mix of the five toppings. Without the Decorator we would need a subclass for every mix (32 mixes for each baklava). Now every topping is one small class, and toppings can be stacked in any order. A new topping is one new class, and Baklava and the baklava classes do not change.
 
 Adapter: MobileWalletAdapter
-Where: the mobile wallet API works in a different way from our app. It needs a phone number and an amount in tiyin, and it answers with the text SUCCESS or REJECTED. Our app needs a PaymentMethod with pay(Order). The adapter changes UZS to tiyin, calls the API, and throws a xPaymentFailedException if the answer is REJECTED.
+Where: the mobile wallet API works in a different way from our app. It needs a phone number and an amount in tiyin, and it answers with the text SUCCESS or REJECTED. Our app needs a PaymentMethod with pay(Order). The adapter changes UZS to tiyin, calls the API, and throws a PaymentFailedException if the answer is REJECTED.
 Why: Checkout can use card, cash and mobile wallet in the same way, and we do not change the wallet API.
 
 Behavioural (how objects talk and act)
@@ -69,6 +69,7 @@ Why: a box can have only one syrup. A decorator can be stacked many times, but a
 No gold leaf on chocolate baklava
 Where: ToppingRules.checkGoldLeaf asks the baklava allowsGoldLeaf(). ChocolateBaklava overrides this method and returns false. Then the method throws InvalidChoiceException, our own checked exception. Cart uses the same exception when the cart is full or the box number is wrong. The menu catches it and shows the message.
 Why: each baklava knows its own rule, so a new baklava does not change ToppingRules. A checked exception makes the menu handle the problem.
+
 Git usernames and student IDs
 
 The usernames below are the author names shown in the git log screenshots (git_log_19964_*.png in this folder).
