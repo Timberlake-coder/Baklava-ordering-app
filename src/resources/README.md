@@ -35,8 +35,8 @@ Why: the menu does not need to know which baklava class is created. To add a new
 Structural (how classes work together)
 
 Decorator: ToppingDecorator
-Where: each topping wraps a baklava and adds its own text and price. CustomBaklava remembers the baklava with the toppings, so undo can remove the last topping.
-Why: toppings can be mixed in any way, and we do not need a new class for every mix.
+Where: ToppingDecorator is an abstract class. It implements Baklava and holds another Baklava (the field wrapped). Five toppings extend it: ExtraPistachio (12 000 UZS), ClottedCream (10 000 UZS), IceCreamScoop (8 000 UZS), RoseWater (5 000 UZS) and GoldLeaf (25 000 UZS). Each topping adds its own text and price to the baklava it wraps. CustomBaklava remembers the baklava with the toppings, so undo can remove the last topping.
+Why: the customer can choose any mix of the five toppings. Without the Decorator we would need a subclass for every mix (32 mixes for each baklava). Now every topping is one small class, and toppings can be stacked in any order. A new topping is one new class, and Baklava and the baklava classes do not change.
 
 Adapter: MobileWalletAdapter
 Where: the mobile wallet API works in a different way from our app. It needs a phone number and an amount in tiyin, and it answers with the text SUCCESS or REJECTED. Our app needs a PaymentMethod with pay(Order). The adapter changes UZS to tiyin, calls the API, and throws a xPaymentFailedException if the answer is REJECTED.
@@ -52,6 +52,23 @@ Command: Command and CustomizationHistory
 Where: ChangeSizeCommand, ChangeSyrupCommand and AddToppingCommand are commands. Each one saves the old value when it runs, and puts it back on undo. CustomizationHistory keeps the commands in an ArrayList and undoes the newest one first.
 Why: the menu does not need to know what each change does. We can add a new change by adding a new command.
 
+Cart, order and rules
+
+Cart
+Where: Cart keeps the boxes in a private ArrayList. It holds up to 10 boxes. The customer can add a box, remove a box by its number (the first box is number 1), see the total price, and print the numbered list. The method getBoxes() returns a copy of the list.
+Why: the list can change only through addBox and removeBox, so the 10-box rule cannot be broken from outside.
+
+Order
+Where: Order is created at checkout. The menu copies the boxes from the cart with addItem, and getTotal() adds their prices. Order is also the subject of the Observer pattern (see above).
+Why: the payment classes only call order.getTotal(). They do not need to know about the cart.
+
+One syrup per box
+Where: Syrup is an enum: sugar (0 UZS), honey (8 000 UZS) and sugar-free (5 000 UZS). BaseBaklava has one syrup field. It is sugar by default, and the setter does not accept null.
+Why: a box can have only one syrup. A decorator can be stacked many times, but a field holds exactly one value.
+
+No gold leaf on chocolate baklava
+Where: ToppingRules.checkGoldLeaf asks the baklava allowsGoldLeaf(). ChocolateBaklava overrides this method and returns false. Then the method throws InvalidChoiceException, our own checked exception. Cart uses the same exception when the cart is full or the box number is wrong. The menu catches it and shows the message.
+Why: each baklava knows its own rule, so a new baklava does not change ToppingRules. A checked exception makes the menu handle the problem.
 Git usernames and student IDs
 
 The usernames below are the author names shown in the git log screenshots (git_log_19964_*.png in this folder).
